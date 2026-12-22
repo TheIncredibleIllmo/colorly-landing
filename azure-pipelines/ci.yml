@@ -1,0 +1,47 @@
+# PR validation for colorly-landing: lint, type check, unit tests, and production build.
+# Registered in Azure DevOps as colorly-landing-ci. Triggers on pull requests into main.
+trigger: none
+
+pr:
+  autoCancel: true
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  npm_config_cache: $(Pipeline.Workspace)/.npm
+
+steps:
+  - task: UseNode@1
+    displayName: Install Node.js
+    inputs:
+      version: 24.x
+
+  - task: Cache@2
+    displayName: Cache npm downloads
+    inputs:
+      key: 'npm | "$(Agent.OS)" | package-lock.json'
+      path: $(npm_config_cache)
+
+  - script: npm ci
+    displayName: Install packages
+
+  - script: npm run lint
+    displayName: Lint
+
+  - script: npm run typecheck
+    displayName: Type check
+
+  - script: npm test
+    displayName: Unit tests
+    timeoutInMinutes: 5
+
+  - script: npm run build
+    displayName: Production build
+    env:
+      NEXT_PUBLIC_APP_URL: https://dev.colorly.dev
+      NEXT_PUBLIC_SITE_URL: https://landing-dev.colorly.dev
+      NEXT_PUBLIC_APP_DOMAIN: dev.colorly.dev
