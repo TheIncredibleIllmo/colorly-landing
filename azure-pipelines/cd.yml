@@ -12,6 +12,7 @@ pool:
 variables:
   npm_config_cache: $(Pipeline.Workspace)/.npm
   azureServiceConnectionDev: 'colorly-dev-azure'
+  resourceGroupDev: 'colorly-dev'
   landingAppNameDev: 'app-colorly-landing-dev-mxc-001'
   appUrlDev: 'https://app-colorly-web-dev-mxc-001.azurewebsites.net'
   siteUrlDev: 'https://app-colorly-landing-dev-mxc-001.azurewebsites.net'
@@ -79,6 +80,20 @@ stages:
                     appName: $(landingAppNameDev)
                     package: '$(Pipeline.Workspace)/landing-dev/colorly-landing-$(Build.BuildId).zip'
 
+                - task: AzureCLI@2
+                  displayName: Clear Next.js route-cache and restart landing app
+                  inputs:
+                    azureSubscription: $(azureServiceConnectionDev)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      set -euo pipefail
+                      token=$(az account get-access-token --resource https://management.azure.com --query accessToken -o tsv)
+                      curl -sS -o /dev/null -w "Clear route-cache on $(landingAppNameDev): HTTP %{http_code}\n" \
+                        -X DELETE -H "Authorization: Bearer ${token}" -H "If-Match: *" \
+                        "https://$(landingAppNameDev).scm.azurewebsites.net/api/vfs/site/wwwroot/.next/server/route-cache/?recursive=true" || true
+                      az webapp restart -g "$(resourceGroupDev)" -n "$(landingAppNameDev)"
+
                 - script: |
                     set -euo pipefail
                     for url in \
@@ -102,4 +117,13 @@ stages:
                         exit 1
                       fi
                     done
-                  displayName: Smoke check landing app (dev)
+                    chunks=$(curl -sS "$(siteUrlDev)/en" | grep -oE '/_next/static/chunks/[^"\\]+\.js' | sort -u)
+                    for chunk in $chunks; do
+                      code=$(curl -sS -o /dev/null -w "%{http_code}" "$(siteUrlDev)$chunk" || echo "000")
+                      if [ "$code" != "200" ]; then
+                        echo "Chunk smoke check failed: $(siteUrlDev)$chunk -> HTTP $code" >&2
+                        exit 1
+                      fi
+                    done
+                    echo "All Next.js static chunks verified 200 on $(siteUrlDev)"
+                  displayName: Smoke check landing app and static chunks (dev)
