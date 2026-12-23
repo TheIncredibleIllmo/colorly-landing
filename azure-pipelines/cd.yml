@@ -14,9 +14,9 @@ variables:
   azureServiceConnectionDev: 'colorly-dev-azure'
   resourceGroupDev: 'colorly-dev'
   landingAppNameDev: 'app-colorly-landing-dev-mxc-001'
-  appUrlDev: 'https://app-colorly-web-dev-mxc-001.azurewebsites.net'
-  siteUrlDev: 'https://app-colorly-landing-dev-mxc-001.azurewebsites.net'
-  appDomainDev: 'colorly.dev'
+  appUrlDev: 'https://dev.colorly.dev'
+  siteUrlDev: 'https://landing-dev.colorly.dev'
+  appDomainDev: 'dev.colorly.dev'
 
 stages:
   - stage: BuildDev

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist } from 'next/font/google';
-import { SITE_URL } from '@/lib/config';
+import { APP_URL, SITE_URL } from '@/lib/config';
 import { themeBootScript } from '@/lib/theme';
 import './globals.css';
 
@@ -15,9 +15,12 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Colorly — Find, match and mix miniature paints across brands',
+  title: 'Colorly',
   description:
     'Search thousands of Citadel, Vallejo, AK and Green Stuff World paints, match a color with your camera, keep track of the pots you own and build mixing recipes.',
+  appleWebApp: {
+    title: 'Colorly',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48' },
@@ -33,11 +36,15 @@ export const metadata: Metadata = {
   },
 };
 
+// If someone adds the landing page to their phone's Home Screen, launching it in standalone mode opens the real app instead.
+const standaloneRedirectScript = `try{if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true){window.location.replace(${JSON.stringify(APP_URL)})}}catch(e){}`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={geist.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: standaloneRedirectScript }} />
       </head>
       <body>{children}</body>
     </html>

@@ -110,7 +110,7 @@ export interface LandingCopy {
 export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
   if (locale === 'es') {
     return {
-      metaTitle: 'Colorly — Encuentra, iguala y mezcla pinturas para miniaturas',
+      metaTitle: 'Colorly',
       metaDescription:
         'Explora miles de pinturas de Citadel, Vallejo, AK y Green Stuff World, iguala colores con tu cámara, controla tus botes y guarda recetas de mezcla.',
       nav: {
@@ -226,8 +226,8 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
             {
               number: '1',
               icon: 'smartphone',
-              title: 'Abre en Safari',
-              body: `Visita ${appDomain} en Safari. Otros navegadores de iOS no pueden instalar aplicaciones web.`,
+              title: 'Abre la app en Safari',
+              body: `Toca Abrir app arriba o visita ${appDomain} en Safari antes de añadirla (no desde esta página). Otros navegadores de iOS no pueden instalar apps web.`,
             },
             {
               number: '2',
@@ -388,7 +388,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
   }
 
   return {
-    metaTitle: 'Colorly — Find, match and mix miniature paints across brands',
+    metaTitle: 'Colorly',
     metaDescription:
       'Search thousands of Citadel, Vallejo, AK and Green Stuff World paints, match a color with your camera, keep track of the pots you own and build mixing recipes.',
     nav: {
@@ -504,8 +504,8 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
           {
             number: '1',
             icon: 'smartphone',
-            title: 'Open in Safari',
-            body: `Visit ${appDomain} in Safari. Other iOS browsers cannot install web apps.`,
+            title: 'Open the app in Safari',
+            body: `Tap Open app above or visit ${appDomain} in Safari before adding it (not from this landing page). Other iOS browsers cannot install web apps.`,
           },
           {
             number: '2',
