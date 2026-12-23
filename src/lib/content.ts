@@ -372,6 +372,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
         privacyBody: [
           'Puedes explorar el catálogo de pinturas e igualar colores con tu cámara sin crear una cuenta. Las capturas de cámara se procesan únicamente para calcular el color y no se guardan como fotos.',
           'Si eliges iniciar sesión, almacenamos únicamente tu perfil, tus pinturas favoritas, tus existencias y tus recetas para sincronizarlas entre tus dispositivos. Puedes eliminar tu cuenta en cualquier momento desde Configuración.',
+          'Este sitio cuenta visitas y clics sin usar cookies.',
         ],
         termsTitle: 'Términos de uso',
         termsBody: [
@@ -649,6 +650,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
       privacyBody: [
         'You can explore the paint catalog and match colors with your camera without creating an account. Camera frames are used only to compute color matches and are not stored as photos.',
         'If you choose to sign in, we store only your profile, favorite paints, owned paint inventory, and recipes so they stay synced across your devices. You can delete your account anytime from Account settings.',
+        'This site counts visits and clicks without cookies.',
       ],
       termsTitle: 'Terms of Use',
       termsBody: [

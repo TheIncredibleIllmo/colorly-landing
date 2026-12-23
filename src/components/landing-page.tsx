@@ -15,6 +15,7 @@ import type { FeatureItem, LandingCopy, Locale } from '@/lib/content';
 import { FaqSection } from './faq-section';
 import { InstallSection } from './install-section';
 import { ThemeToggle } from './theme-toggle';
+import { TrackedAnchor, TrackedRouteLink } from './tracked-link';
 
 function FeatureIcon({ icon }: { icon: FeatureItem['icon'] }) {
   switch (icon) {
@@ -73,9 +74,13 @@ export function LandingPage({
             <a href="#how-it-works" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
               {copy.nav.howItWorks}
             </a>
-            <a href="#install" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            <TrackedAnchor
+              href="#install"
+              event="cta-install-nav"
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
               {copy.nav.install}
-            </a>
+            </TrackedAnchor>
             <a href="#faq" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
               {copy.nav.faq}
             </a>
@@ -83,12 +88,13 @@ export function LandingPage({
 
           <div className="flex items-center gap-3">
             <ThemeToggle label={copy.nav.toggleTheme} />
-            <a
+            <TrackedAnchor
               href={appUrl}
+              event="cta-open-app-nav"
               className="inline-flex h-7 items-center justify-center rounded-md bg-primary px-2.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
               {copy.nav.openApp}
-            </a>
+            </TrackedAnchor>
           </div>
         </div>
       </header>
@@ -108,20 +114,22 @@ export function LandingPage({
                 {copy.hero.subtitle}
               </p>
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-                <a
+                <TrackedAnchor
                   href={appUrl}
+                  event="cta-open-app-hero"
                   className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[10px] bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
                 >
                   <span>{copy.hero.openApp}</span>
                   <ArrowRight className="size-4" aria-hidden="true" />
-                </a>
-                <a
+                </TrackedAnchor>
+                <TrackedAnchor
                   href="#install"
+                  event="cta-install-hero"
                   className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[10px] border border-border bg-background px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted sm:w-auto"
                 >
                   <Download className="size-4" aria-hidden="true" />
                   <span>{copy.hero.installApp}</span>
-                </a>
+                </TrackedAnchor>
               </div>
               <p className="text-sm text-muted-foreground">{copy.hero.footnote}</p>
             </div>
@@ -286,19 +294,21 @@ export function LandingPage({
               {copy.cta.subtitle}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <a
+              <TrackedAnchor
                 href={appUrl}
+                event="cta-open-app-bottom"
                 className="inline-flex h-9 items-center justify-center rounded-[10px] bg-[#f5f5f5] px-3.5 text-sm font-medium text-[#0a0a0a] transition-opacity hover:opacity-90"
               >
                 {copy.cta.openApp}
-              </a>
-              <a
+              </TrackedAnchor>
+              <TrackedAnchor
                 href="#install"
+                event="cta-install-bottom"
                 className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] border border-[#e5e5e5] bg-white px-3.5 text-sm font-medium text-[#0a0a0a] transition-opacity hover:opacity-90"
               >
                 <Download className="size-4" aria-hidden="true" />
                 <span>{copy.cta.installApp}</span>
-              </a>
+              </TrackedAnchor>
             </div>
           </div>
         </section>
@@ -322,9 +332,13 @@ export function LandingPage({
             <Link href={`/${locale}/terms`} className="transition-colors hover:text-foreground">
               {copy.footer.terms}
             </Link>
-            <Link href={`/${locale}/contact`} className="transition-colors hover:text-foreground">
+            <TrackedRouteLink
+              href={`/${locale}/contact`}
+              event="cta-contact"
+              className="transition-colors hover:text-foreground"
+            >
               {copy.footer.contact}
-            </Link>
+            </TrackedRouteLink>
             <Link
               href={`/${otherLocale}`}
               className="transition-colors hover:text-foreground"

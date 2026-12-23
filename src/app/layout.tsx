@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist } from 'next/font/google';
+import { Suspense } from 'react';
+import { TelemetryProvider } from '@/components/telemetry-provider';
 import { APP_URL, SITE_URL } from '@/lib/config';
 import { themeBootScript } from '@/lib/theme';
 import './globals.css';
@@ -46,7 +48,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script dangerouslySetInnerHTML={{ __html: standaloneRedirectScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Suspense>
+          <TelemetryProvider />
+        </Suspense>
+        {children}
+      </body>
     </html>
   );
 }

@@ -3,6 +3,13 @@
 import { Download, Monitor, Share, Smartphone, SquarePlus } from 'lucide-react';
 import { useState } from 'react';
 import type { LandingCopy, PlatformId, StepItem } from '@/lib/content';
+import { trackEvent, type TelemetryEventName } from '@/lib/telemetry';
+
+const PLATFORM_TAB_EVENTS: Record<PlatformId, TelemetryEventName> = {
+  ios: 'install-tab-ios',
+  android: 'install-tab-android',
+  desktop: 'install-tab-desktop',
+};
 
 function StepIcon({ icon }: { icon: StepItem['icon'] }) {
   switch (icon) {
@@ -47,6 +54,7 @@ export function InstallSection({
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href={appUrl}
+            onClick={() => trackEvent('cta-open-app-install')}
             className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] bg-primary px-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
           >
             <Download className="size-4" aria-hidden="true" />
@@ -54,6 +62,7 @@ export function InstallSection({
           </a>
           <a
             href={appUrl}
+            onClick={() => trackEvent('cta-open-browser-install')}
             className="inline-flex h-9 items-center justify-center rounded-[10px] px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
           >
             {copy.openInBrowser}
@@ -74,7 +83,10 @@ export function InstallSection({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setPlatform(tab.id)}
+                onClick={() => {
+                  setPlatform(tab.id);
+                  trackEvent(PLATFORM_TAB_EVENTS[tab.id]);
+                }}
                 className={`inline-flex h-7 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition-all ${
                   active
                     ? 'bg-background text-foreground shadow-xs'
