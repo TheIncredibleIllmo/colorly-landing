@@ -24,8 +24,8 @@ describe('LandingPage', () => {
     const copy = getLandingCopy('en', 'colorly.dev');
     render(<LandingPage locale="en" copy={copy} appUrl="https://dev.colorly.dev/en/explore" />);
 
-    expect(screen.getByText(/Open in Safari/i)).toBeInTheDocument();
-    expect(screen.getByText(/Visit colorly\.dev in Safari/i)).toBeInTheDocument();
+    expect(screen.getByText(/Open the app in Safari/i)).toBeInTheDocument();
+    expect(screen.getByText(/visit colorly\.dev in Safari/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('tab', { name: /Android/i }));
     expect(screen.getByText(/Open in Chrome/i)).toBeInTheDocument();
