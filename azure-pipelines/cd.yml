@@ -1,9 +1,16 @@
 # Continuous deployment for colorly-landing (merge to main -> Azure App Service dev).
 # Registered in Azure DevOps as colorly-landing-cd. Uses the colorly-dev-azure Workload Identity Federation connection.
 trigger:
+  batch: true # merges that arrive while a run is going are deployed together by the next run
   branches:
     include:
       - main
+  paths:
+    exclude: # a docs or agent-config change deploys nothing
+      - docs/**
+      - '**/*.md'
+      - .claude/**
+      - .agents/**
 pr: none
 
 pool:
