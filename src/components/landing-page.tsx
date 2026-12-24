@@ -5,7 +5,9 @@ import {
   Compass,
   Download,
   Heart,
+  Image as ImageIcon,
   Package,
+  Palette,
   RefreshCw,
   Smartphone,
   WifiOff,
@@ -14,6 +16,7 @@ import Link from 'next/link';
 import type { FeatureItem, LandingCopy, Locale } from '@/lib/content';
 import { FaqSection } from './faq-section';
 import { InstallSection } from './install-section';
+import { QuickGuideSection } from './quick-guide-section';
 import { ThemeToggle } from './theme-toggle';
 import { TrackedAnchor, TrackedRouteLink } from './tracked-link';
 
@@ -21,10 +24,14 @@ function FeatureIcon({ icon }: { icon: FeatureItem['icon'] }) {
   switch (icon) {
     case 'camera':
       return <Camera className="size-[22px] text-foreground" aria-hidden="true" />;
+    case 'palette':
+      return <Palette className="size-[22px] text-foreground" aria-hidden="true" />;
     case 'package':
       return <Package className="size-[22px] text-foreground" aria-hidden="true" />;
     case 'book-open':
       return <BookOpen className="size-[22px] text-foreground" aria-hidden="true" />;
+    case 'image':
+      return <ImageIcon className="size-[22px] text-foreground" aria-hidden="true" />;
     case 'heart':
       return <Heart className="size-[22px] text-foreground" aria-hidden="true" />;
     default:
@@ -71,8 +78,8 @@ export function LandingPage({
             <a href="#features" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
               {copy.nav.features}
             </a>
-            <a href="#how-it-works" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-              {copy.nav.howItWorks}
+            <a href="#guide" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+              {copy.nav.guide}
             </a>
             <TrackedAnchor
               href="#install"
@@ -215,38 +222,8 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* How it works */}
-        <section id="how-it-works" className="bg-muted px-5 py-16 md:px-20 md:py-24">
-          <div className="mx-auto flex max-w-[1120px] flex-col gap-12">
-            <div className="flex flex-col items-center gap-3 text-center">
-              <p className="text-xs font-semibold tracking-[0.08em] text-muted-foreground">
-                {copy.howItWorks.eyebrow}
-              </p>
-              <h2 className="text-[32px] leading-tight font-semibold tracking-[-0.02em] text-foreground md:text-[40px]">
-                {copy.howItWorks.title}
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {copy.howItWorks.steps.map((step) => (
-                <div
-                  key={step.number}
-                  className="flex flex-col items-start gap-3.5 rounded-2xl border border-border bg-card p-7"
-                >
-                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
-                    {step.number}
-                  </span>
-                  <h3 className="text-xl font-semibold tracking-[-0.01em] text-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="text-base leading-relaxed text-muted-foreground">
-                    {step.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Quick guide */}
+        <QuickGuideSection copy={copy.guide} />
 
         {/* Install */}
         <InstallSection copy={copy.install} appUrl={appUrl} />

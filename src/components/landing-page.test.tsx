@@ -2,7 +2,13 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getLandingCopy } from '@/lib/content';
-import * as telemetry from '@/lib/telemetry';
+
+const trackEventMock = vi.fn();
+
+vi.mock('@/lib/telemetry', () => ({
+  trackEvent: (...args: unknown[]) => trackEventMock(...args),
+}));
+
 import { LandingPage } from './landing-page';
 
 describe('LandingPage', () => {
@@ -44,10 +50,112 @@ describe('LandingPage', () => {
     expect(screen.getByText(/Not to explore the catalog/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Does it work offline\?/i }));
-    expect(screen.getByText(/caches the app shell/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Only for reading your Existences, shopping list and favorites/i),
+    ).toBeInTheDocument();
+  });
+
+  it('renders the Quick guide with five rows, first open, and #guide nav link in EN and ES', () => {
+    const rowIds = ['explore', 'match', 'recipes', 'existences', 'favorites'] as const;
+
+    const enCopy = getLandingCopy('en', 'colorly.dev');
+    const { unmount } = render(
+      <LandingPage locale="en" copy={enCopy} appUrl="https://dev.colorly.dev/en/explore" />,
+    );
+
+    expect(screen.getByRole('link', { name: /^Guide$/i })).toHaveAttribute('href', '#guide');
+    expect(document.getElementById('how-it-works')).toBeNull();
+    const enSection = screen.getByTestId('guide-section');
+    expect(enSection).toHaveAttribute('id', 'guide');
+    const enRows = rowIds.map((id) => screen.getByTestId(`guide-row-${id}`) as HTMLDetailsElement);
+    expect(enRows).toHaveLength(5);
+    expect(enRows[0].open).toBe(true);
+    for (const row of enRows.slice(1)) {
+      expect(row.open).toBe(false);
+    }
+
+    unmount();
+
+    const esCopy = getLandingCopy('es', 'colorly.dev');
+    render(<LandingPage locale="es" copy={esCopy} appUrl="https://dev.colorly.dev/es/explore" />);
+
+    expect(screen.getByRole('link', { name: /^Guía$/i })).toHaveAttribute('href', '#guide');
+    const esSection = screen.getByTestId('guide-section');
+    expect(esSection).toHaveAttribute('id', 'guide');
+    const esRows = rowIds.map((id) => screen.getByTestId(`guide-row-${id}`) as HTMLDetailsElement);
+    expect(esRows).toHaveLength(5);
+    expect(esRows[0].open).toBe(true);
+    for (const row of esRows.slice(1)) {
+      expect(row.open).toBe(false);
+    }
+  });
+
+  it('renders all seven features in order with alternating sides and screenshots', () => {
+    const copy = getLandingCopy('en', 'colorly.dev');
+    render(<LandingPage locale="en" copy={copy} appUrl="https://dev.colorly.dev/en/explore" />);
+
+    expect(copy.features.items.map((item) => item.id)).toEqual([
+      'explore',
+      'match',
+      'wheel',
+      'existences',
+      'recipes',
+      'projects',
+      'favorites',
+    ]);
+    expect(copy.features.items.map((item) => Boolean(item.reverse))).toEqual([
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+    ]);
+    const expectedTitles = [
+      'Browse every paint, brand by brand',
+      'Match a color with your camera',
+      'Find colors that go together',
+      'Know exactly what you own',
+      'Save mixes and convert them',
+      'Paint a model, step by step',
+      'Keep the ones you love close',
+    ];
+    for (const title of expectedTitles) {
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+    }
+    expect(screen.getByAltText('Colorly Color wheel screen on mobile')).toHaveAttribute(
+      'src',
+      '/images/phone-wheel.png',
+    );
+    expect(screen.getByAltText('Colorly Projects screen on mobile')).toHaveAttribute(
+      'src',
+      '/images/phone-projects.png',
+    );
+
+    const esCopy = getLandingCopy('es', 'colorly.dev');
+    expect(esCopy.features.items.map((item) => item.id)).toEqual([
+      'explore',
+      'match',
+      'wheel',
+      'existences',
+      'recipes',
+      'projects',
+      'favorites',
+    ]);
+    expect(esCopy.features.items.map((item) => Boolean(item.reverse))).toEqual([
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+    ]);
   });
 
   afterEach(() => {
+    trackEventMock.mockReset();
     vi.restoreAllMocks();
   });
 
@@ -64,7 +172,6 @@ describe('LandingPage', () => {
 
   it('tracks fixed event names on app, install, and contact links', async () => {
     const user = userEvent.setup();
-    const trackSpy = vi.spyOn(telemetry, 'trackEvent').mockImplementation(() => {});
     const preventNav = (e: MouseEvent) => {
       if ((e.target as HTMLElement | null)?.closest('a')) e.preventDefault();
     };
@@ -90,18 +197,18 @@ describe('LandingPage', () => {
       await user.click(screen.getByRole('tab', { name: /iPhone & iPad/i }));
       await user.click(screen.getByRole('link', { name: /^Contact$/i }));
 
-      expect(trackSpy).toHaveBeenCalledWith('cta-open-app-nav');
-      expect(trackSpy).toHaveBeenCalledWith('cta-open-app-hero');
-      expect(trackSpy).toHaveBeenCalledWith('cta-open-app-bottom');
-      expect(trackSpy).toHaveBeenCalledWith('cta-install-nav');
-      expect(trackSpy).toHaveBeenCalledWith('cta-install-hero');
-      expect(trackSpy).toHaveBeenCalledWith('cta-open-app-install');
-      expect(trackSpy).toHaveBeenCalledWith('cta-install-bottom');
-      expect(trackSpy).toHaveBeenCalledWith('cta-open-browser-install');
-      expect(trackSpy).toHaveBeenCalledWith('install-tab-ios');
-      expect(trackSpy).toHaveBeenCalledWith('install-tab-android');
-      expect(trackSpy).toHaveBeenCalledWith('install-tab-desktop');
-      expect(trackSpy).toHaveBeenCalledWith('cta-contact');
+      expect(trackEventMock).toHaveBeenCalledWith('cta-open-app-nav');
+      expect(trackEventMock).toHaveBeenCalledWith('cta-open-app-hero');
+      expect(trackEventMock).toHaveBeenCalledWith('cta-open-app-bottom');
+      expect(trackEventMock).toHaveBeenCalledWith('cta-install-nav');
+      expect(trackEventMock).toHaveBeenCalledWith('cta-install-hero');
+      expect(trackEventMock).toHaveBeenCalledWith('cta-open-app-install');
+      expect(trackEventMock).toHaveBeenCalledWith('cta-install-bottom');
+      expect(trackEventMock).toHaveBeenCalledWith('cta-open-browser-install');
+      expect(trackEventMock).toHaveBeenCalledWith('install-tab-ios');
+      expect(trackEventMock).toHaveBeenCalledWith('install-tab-android');
+      expect(trackEventMock).toHaveBeenCalledWith('install-tab-desktop');
+      expect(trackEventMock).toHaveBeenCalledWith('cta-contact');
     } finally {
       document.removeEventListener('click', preventNav);
     }

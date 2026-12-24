@@ -17,7 +17,7 @@ export interface StepItem {
 
 export interface FeatureItem {
   id: string;
-  icon: 'compass' | 'camera' | 'package' | 'book-open' | 'heart';
+  icon: 'compass' | 'camera' | 'palette' | 'package' | 'book-open' | 'image' | 'heart';
   title: string;
   description: string;
   screenshot: string;
@@ -25,12 +25,25 @@ export interface FeatureItem {
   reverse?: boolean;
 }
 
+export interface GuideTaskItem {
+  name: string;
+  description: string;
+}
+
+export interface GuideRowItem {
+  id: 'explore' | 'match' | 'recipes' | 'existences' | 'favorites';
+  icon: 'compass' | 'camera' | 'book-open' | 'package' | 'heart';
+  name: string;
+  tagline: string;
+  tasks: GuideTaskItem[];
+}
+
 export interface LandingCopy {
   metaTitle: string;
   metaDescription: string;
   nav: {
     features: string;
-    howItWorks: string;
+    guide: string;
     install: string;
     faq: string;
     openApp: string;
@@ -51,10 +64,12 @@ export interface LandingCopy {
     title: string;
     items: FeatureItem[];
   };
-  howItWorks: {
+  guide: {
     eyebrow: string;
     title: string;
-    steps: { number: string; title: string; description: string }[];
+    intro: string;
+    closing: string;
+    items: GuideRowItem[];
   };
   install: {
     eyebrow: string;
@@ -112,10 +127,10 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
     return {
       metaTitle: 'Colorly',
       metaDescription:
-        'Explora miles de pinturas de Vallejo, Citadel, AK, AMMO, Green Stuff World y Monument, iguala colores con tu cámara, controla tus botes y guarda recetas de mezcla.',
+        'Explora pinturas de Vallejo, Citadel, AK, AMMO by Mig Jimenez, Green Stuff World y Monument, identifica colores con tu cámara, controla tus botes y planea recetas y proyectos.',
       nav: {
         features: 'Funciones',
-        howItWorks: 'Cómo funciona',
+        guide: 'Guía',
         install: 'Instalar',
         faq: 'Preguntas',
         openApp: 'Abrir app',
@@ -125,10 +140,11 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
         badge: 'Gratis · App web instalable',
         title: 'Encuentra, iguala y mezcla pinturas para miniaturas entre marcas.',
         subtitle:
-          'Busca miles de pinturas de Vallejo, Citadel, AK, AMMO, Green Stuff World y Monument, iguala un color con tu cámara, lleva control de los botes que tienes y crea recetas de mezcla.',
+          'Busca miles de pinturas de Vallejo, Citadel, AK, AMMO by Mig Jimenez, Green Stuff World y Monument, identifica un color con tu cámara, controla tus botes y planea mezclas y proyectos.',
         openApp: 'Abrir app',
         installApp: 'Instalar app',
-        footnote: 'No necesitas cuenta para explorar. Funciona sin conexión al instalarla.',
+        footnote:
+          'No necesitas cuenta para explorar. Consulta tus Existencias, lista de compras y favoritas sin conexión.',
         desktopAlt: 'Vista de escritorio de Colorly mostrando el catálogo de pinturas',
         phoneAlt: 'Vista móvil de Colorly mostrando el catálogo de pinturas',
       },
@@ -150,28 +166,47 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
             icon: 'camera',
             title: 'Iguala un color con tu cámara',
             description:
-              'Apunta a una pintura o escanea un bote, calibra una vez con papel blanco y obtén las pinturas más cercanas en todas las marcas. Luego llévalo a la rueda de color y encuentra las que combinan.',
+              'Escanea el código de barras de un bote, lee el código impreso o mide un color con tu cámara. Verás las pinturas más parecidas de cada marca.',
             screenshot: '/images/phone-match.png',
-            screenshotAlt: 'Pantalla Igualar color de Colorly en móvil',
+            screenshotAlt: 'Pantalla Identificar de Colorly en móvil',
             reverse: true,
+          },
+          {
+            id: 'wheel',
+            icon: 'palette',
+            title: 'Encuentra colores que combinan',
+            description:
+              'Elige un color en la rueda del pintor y obtén sombras, luces y contrastes, cada uno con pinturas reales.',
+            screenshot: '/images/phone-wheel.png',
+            screenshotAlt: 'Pantalla Rueda de color de Colorly en móvil',
           },
           {
             id: 'existences',
             icon: 'package',
             title: 'Sabe exactamente qué tienes',
             description:
-              'Escanea un código de barras para añadir un bote a tu colección y ve al instante qué pinturas de una receta ya tienes.',
+              'Escanea un código de barras para añadir un bote a tu colección, ve qué pinturas de una receta ya tienes y lleva una lista de compras.',
             screenshot: '/images/phone-existences.png',
             screenshotAlt: 'Pantalla Existencias de Colorly en móvil',
+            reverse: true,
           },
           {
             id: 'recipes',
             icon: 'book-open',
             title: 'Guarda mezclas y conviértelas',
             description:
-              'Conserva proporciones y orden, y convierte una receta a otra marca con la equivalencia más cercana para cada ingrediente. Planea un proyecto paso a paso, con fotos del modelo.',
+              'Conserva proporciones y orden, mira cómo quedará una mezcla y convierte una receta a otra marca con la equivalencia más cercana para cada ingrediente.',
             screenshot: '/images/phone-recipes.png',
             screenshotAlt: 'Pantalla Recetas de Colorly en móvil',
+          },
+          {
+            id: 'projects',
+            icon: 'image',
+            title: 'Pinta un modelo paso a paso',
+            description:
+              'Planea las etapas con sus pinturas, agrega fotos de tu modelo y tócalas para obtener las pinturas más parecidas.',
+            screenshot: '/images/phone-projects.png',
+            screenshotAlt: 'Pantalla Proyectos de Colorly en móvil',
             reverse: true,
           },
           {
@@ -181,31 +216,110 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
             description:
               'Marca con corazón cualquier pintura y encuéntrala de nuevo en todos los dispositivos donde inicies sesión.',
             screenshot: '/images/phone-favorites.png',
-            screenshotAlt: 'Pantalla Favoritos de Colorly en móvil',
+            screenshotAlt: 'Pantalla Favoritas de Colorly en móvil',
           },
         ],
       },
-      howItWorks: {
-        eyebrow: 'CÓMO FUNCIONA LA IGUALACIÓN',
-        title: 'De un bote a la equivalencia perfecta en tres pasos',
-        steps: [
+      guide: {
+        eyebrow: 'GUÍA RÁPIDA',
+        title: 'Cómo usar Colorly',
+        intro: 'Los cinco botones de abajo en la app. Toca uno para ver qué hace.',
+        closing: 'Explorar no pide cuenta. Lo demás te pide iniciar sesión.',
+        items: [
           {
-            number: '1',
-            title: 'Calibra',
-            description:
-              'Coloca una hoja de papel blanco en el recuadro una sola vez para que los colores se lean fieles bajo tu lámpara.',
+            id: 'explore',
+            icon: 'compass',
+            name: 'Explorar',
+            tagline: 'Encuentra cualquier pintura',
+            tasks: [
+              {
+                name: 'Encuentra una pintura',
+                description: 'Elige una marca y una gama, o escribe un nombre o código.',
+              },
+              {
+                name: 'Parecidas de otras marcas',
+                description: 'Toca una pintura para ver las más parecidas de otras marcas.',
+              },
+            ],
           },
           {
-            number: '2',
-            title: 'Mide',
-            description:
-              'Centra la pintura en el marco o escanea el código de barras impreso en el bote.',
+            id: 'match',
+            icon: 'camera',
+            name: 'Identificar',
+            tagline: 'Usa tu cámara',
+            tasks: [
+              {
+                name: 'Escanear bote',
+                description:
+                  'Apunta al código de barras para encontrar la pintura y añadirla a tus Existencias.',
+              },
+              {
+                name: 'Leer código de marca',
+                description:
+                  '¿Sin código de barras? Toma una foto del código impreso, como 70.597.',
+              },
+              {
+                name: 'Medir color',
+                description: 'Apunta a cualquier cosa pintada y toca Capturar.',
+              },
+              {
+                name: 'Rueda de color',
+                description: 'Elige un color y una armonía para ver pinturas que combinan.',
+              },
+            ],
           },
           {
-            number: '3',
-            title: 'Elige una equivalencia',
-            description:
-              'Consulta las pinturas más cercanas entre marcas con su porcentaje de coincidencia y guárdala en una receta.',
+            id: 'recipes',
+            icon: 'book-open',
+            name: 'Recetas',
+            tagline: 'Mezcla y planea',
+            tasks: [
+              {
+                name: 'Recetas',
+                description:
+                  'Agrega pinturas y partes, y guarda. Conviértela a otra marca cuando quieras.',
+              },
+              {
+                name: 'Mezclar',
+                description:
+                  'Mira cómo quedan mezcladas, o consigue una mezcla con los botes que tienes.',
+              },
+              {
+                name: 'Proyectos',
+                description: 'Planea un modelo paso a paso, y saca colores de tus fotos.',
+              },
+            ],
+          },
+          {
+            id: 'existences',
+            icon: 'package',
+            name: 'Existencias',
+            tagline: 'Sabe lo que tienes',
+            tasks: [
+              {
+                name: 'Tus botes',
+                description:
+                  'Toca la caja de una pintura para añadirla, y lleva la cuenta de tus botes.',
+              },
+              {
+                name: 'Lista de compras',
+                description:
+                  'Agrega lo que te falta o lo que piden tus recetas, y cópiala para la tienda.',
+              },
+            ],
+          },
+          {
+            id: 'favorites',
+            icon: 'heart',
+            name: 'Favoritas',
+            tagline: 'Ten cerca las que te gustan',
+            tasks: [
+              {
+                name: 'Favoritas',
+                description:
+                  'Toca el corazón de cualquier pintura. La verás en todos los dispositivos donde inicies sesión.',
+              },
+            ],
           },
         ],
       },
@@ -304,9 +418,9 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
         benefits: [
           {
             icon: 'wifi-off',
-            title: 'Funciona sin conexión',
+            title: 'Consulta tus listas sin conexión',
             description:
-              'Tus pinturas, favoritos y recetas siguen disponibles en tu mesa de pintura incluso sin señal.',
+              'Tus Existencias, tu lista de compras y tus favoritas siguen disponibles para consulta en tu mesa o en la tienda, incluso sin señal.',
           },
           {
             icon: 'refresh-cw',
@@ -329,12 +443,12 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
           {
             question: '¿Necesito una cuenta?',
             answer:
-              'No para explorar el catálogo. Para igualar colores, guardar favoritos, recetas y proyectos, o llevar la cuenta de las pinturas que tienes, inicia sesión: es gratis.',
+              'No para explorar el catálogo. Necesitas iniciar sesión para Identificar, Mezclar, Proyectos y la lista de compras, o para guardar cualquier cosa. Las cuentas son por invitación y las crea un administrador.',
           },
           {
             question: '¿Funciona sin conexión?',
             answer:
-              'Sí. Una vez instalada, Colorly almacena en caché la interfaz de la app para que puedas consultar tus pinturas y recetas en tu mesa incluso sin señal.',
+              'Solo para consultar tus Existencias, tu lista de compras y tus favoritas una vez instalada. Todo lo demás necesita conexión.',
           },
           {
             question: '¿Qué marcas están cubiertas?',
@@ -370,7 +484,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
         backHome: 'Volver a Colorly',
         privacyTitle: 'Política de privacidad',
         privacyBody: [
-          'Puedes explorar el catálogo de pinturas sin crear una cuenta. Cuando igualas un color con la cámara, la imagen se usa solo para leer el color y no se guarda.',
+          'Puedes explorar el catálogo de pinturas sin tener cuenta. Cuando igualas un color con la cámara, la imagen se usa solo para leer el color y no se guarda.',
           'Si inicias sesión, guardamos tu perfil, tus pinturas favoritas, tus existencias, tu lista de compras, tus recetas y tus proyectos para que los tengas en todos tus dispositivos. Puedes eliminar tu cuenta en cualquier momento desde Configuración.',
           'Las fotos que añades a un proyecto son privadas: solo tú puedes verlas. Quitamos los datos que el teléfono guarda en la foto, como el lugar. Se borran para siempre cuando eliminas la foto, el proyecto o tu cuenta.',
           'Este sitio cuenta visitas y clics sin usar cookies.',
@@ -392,10 +506,10 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
   return {
     metaTitle: 'Colorly',
     metaDescription:
-      'Search thousands of Vallejo, Citadel, AK, AMMO, Green Stuff World and Monument paints, match a color with your camera, keep track of the pots you own and build mixing recipes.',
+      'Search Vallejo, Citadel, AK, AMMO by Mig Jimenez, Green Stuff World and Monument paints, match colors with your camera, track your pots and plan recipes and projects.',
     nav: {
       features: 'Features',
-      howItWorks: 'How it works',
+      guide: 'Guide',
       install: 'Install',
       faq: 'FAQ',
       openApp: 'Open app',
@@ -405,10 +519,11 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
       badge: 'Free · Installable web app',
       title: 'Find, match and mix miniature paints across brands.',
       subtitle:
-        'Search thousands of Vallejo, Citadel, AK, AMMO, Green Stuff World and Monument paints, match a color with your camera, keep track of the pots you own and build mixing recipes.',
+        'Search thousands of Vallejo, Citadel, AK, AMMO by Mig Jimenez, Green Stuff World and Monument paints, match a color with your camera, track the pots you own, and plan mixes and projects.',
       openApp: 'Open app',
       installApp: 'Install app',
-      footnote: 'No account needed to explore. Works offline once installed.',
+      footnote:
+        'No account needed to explore. Read your Existences, shopping list and favorites offline.',
       desktopAlt: 'Colorly desktop view showing the paint catalog',
       phoneAlt: 'Colorly mobile view showing the paint catalog',
     },
@@ -430,28 +545,47 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
           icon: 'camera',
           title: 'Match a color with your camera',
           description:
-            'Point at a paint or scan a pot, calibrate once with white paper and get the closest paints across every brand. Then take it to the color wheel and find the ones that go with it.',
+            "Scan a pot's barcode, read the code printed on it, or measure a color with your camera. You see the closest paints from each brand.",
           screenshot: '/images/phone-match.png',
           screenshotAlt: 'Colorly Match screen on mobile',
           reverse: true,
+        },
+        {
+          id: 'wheel',
+          icon: 'palette',
+          title: 'Find colors that go together',
+          description:
+            "Pick a color on the painter's wheel and get shadows, highlights and contrasts, each with real paints.",
+          screenshot: '/images/phone-wheel.png',
+          screenshotAlt: 'Colorly Color wheel screen on mobile',
         },
         {
           id: 'existences',
           icon: 'package',
           title: 'Know exactly what you own',
           description:
-            'Scan a barcode to add a pot to your collection, then see which paints in a recipe you already have.',
+            'Scan a barcode to add a pot to your collection, see which paints of a recipe you already have, and keep a shopping list.',
           screenshot: '/images/phone-existences.png',
           screenshotAlt: 'Colorly Existences screen on mobile',
+          reverse: true,
         },
         {
           id: 'recipes',
           icon: 'book-open',
           title: 'Save mixes and convert them',
           description:
-            'Keep ratios and order, then convert a recipe to another brand with the closest match for each ingredient. Plan a project step by step, with photos of the model.',
+            'Keep ratios and order, see how a mix will look, and convert a recipe to another brand with the closest match for each ingredient.',
           screenshot: '/images/phone-recipes.png',
           screenshotAlt: 'Colorly Recipes screen on mobile',
+        },
+        {
+          id: 'projects',
+          icon: 'image',
+          title: 'Paint a model, step by step',
+          description:
+            'Plan the stages with their paints, add photos of your model and tap them to get the closest paints.',
+          screenshot: '/images/phone-projects.png',
+          screenshotAlt: 'Colorly Projects screen on mobile',
           reverse: true,
         },
         {
@@ -465,27 +599,103 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
         },
       ],
     },
-    howItWorks: {
-      eyebrow: 'HOW MATCHING WORKS',
-      title: 'From a pot to a perfect match in three steps',
-      steps: [
+    guide: {
+      eyebrow: 'QUICK GUIDE',
+      title: 'How to use Colorly',
+      intro: 'The five buttons at the bottom of the app. Tap one to see what it does.',
+      closing: 'Exploring needs no account. The rest asks you to sign in.',
+      items: [
         {
-          number: '1',
-          title: 'Calibrate',
-          description:
-            'Hold a sheet of white paper in the box once, so colors read true under your desk lamp.',
+          id: 'explore',
+          icon: 'compass',
+          name: 'Explore',
+          tagline: 'Find any paint',
+          tasks: [
+            {
+              name: 'Find a paint',
+              description: 'Pick a brand and a range, or type a name or code.',
+            },
+            {
+              name: 'Similar in other brands',
+              description: 'Tap a paint to see the closest ones from other brands.',
+            },
+          ],
         },
         {
-          number: '2',
-          title: 'Measure',
-          description:
-            'Center the paint in the frame, or scan the barcode printed on the pot.',
+          id: 'match',
+          icon: 'camera',
+          name: 'Match',
+          tagline: 'Use your camera',
+          tasks: [
+            {
+              name: 'Scan pot',
+              description:
+                'Point at the barcode to find the paint and add it to your Existences.',
+            },
+            {
+              name: 'Read brand code',
+              description: 'No barcode? Take a photo of the printed code, like 70.597.',
+            },
+            {
+              name: 'Measure color',
+              description: 'Point at anything painted, then tap Capture.',
+            },
+            {
+              name: 'Color wheel',
+              description: 'Pick a color and a harmony to get paints that go together.',
+            },
+          ],
         },
         {
-          number: '3',
-          title: 'Pick a match',
-          description:
-            'See the closest paints across brands with a match percentage, then save one to a recipe.',
+          id: 'recipes',
+          icon: 'book-open',
+          name: 'Recipes',
+          tagline: 'Mix and plan',
+          tasks: [
+            {
+              name: 'Recipes',
+              description:
+                'Add paints and parts, then save. Convert it to another brand any time.',
+            },
+            {
+              name: 'Mix',
+              description: 'See how paints look mixed, or get a mix from the pots you own.',
+            },
+            {
+              name: 'Projects',
+              description: 'Plan a model step by step, and pick colors from your photos.',
+            },
+          ],
+        },
+        {
+          id: 'existences',
+          icon: 'package',
+          name: 'Existences',
+          tagline: 'Know what you own',
+          tasks: [
+            {
+              name: 'Your pots',
+              description: 'Tap the box on a paint to add it, and count your pots.',
+            },
+            {
+              name: 'Shopping list',
+              description:
+                'Add what you are missing or what your recipes need, and copy it for the store.',
+            },
+          ],
+        },
+        {
+          id: 'favorites',
+          icon: 'heart',
+          name: 'Favorites',
+          tagline: 'Keep the ones you love',
+          tasks: [
+            {
+              name: 'Favorites',
+              description:
+                'Tap the heart on any paint. It follows you to every device you sign in on.',
+            },
+          ],
         },
       ],
     },
@@ -584,9 +794,9 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
       benefits: [
         {
           icon: 'wifi-off',
-          title: 'Works offline',
+          title: 'Read your lists offline',
           description:
-            'Your owned paints, favorites and recipes stay available at the painting desk, even without a signal.',
+            'Your Existences, shopping list and favorites stay readable at the desk or store, even without a signal.',
         },
         {
           icon: 'refresh-cw',
@@ -609,12 +819,12 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
         {
           question: 'Do I need an account?',
           answer:
-            'Not to explore the catalog. To match colors, save favorites, recipes and projects, or keep track of the paints you own, sign in: it is free.',
+            'Not to explore the catalog. You need to sign in for Match, Mix, Projects and the shopping list, or to save anything. Accounts are by invitation and created by an admin.',
         },
         {
           question: 'Does it work offline?',
           answer:
-            'Yes. Once installed, Colorly caches the app shell so your owned paints, favorites, and recipes stay accessible at your desk even without a signal.',
+            'Only for reading your Existences, shopping list and favorites once installed. Everything else needs a connection.',
         },
         {
           question: 'Which brands are covered?',
@@ -649,7 +859,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
       backHome: 'Back to Colorly',
       privacyTitle: 'Privacy Policy',
       privacyBody: [
-        'You can explore the paint catalog without creating an account. When you match a color with the camera, the picture is used only to read the color and is not kept.',
+        'You can explore the paint catalog without an account. When you match a color with the camera, the picture is used only to read the color and is not kept.',
         'If you sign in, we keep your profile, favorite paints, the paints you own, your shopping list, recipes and projects, so you have them on all your devices. You can delete your account anytime from Account settings.',
         'The photos you add to a project are private: only you can see them. We remove what your phone writes in the photo, such as the place. They are deleted for good when you delete the photo, the project or your account.',
         'This site counts visits and clicks without cookies.',
