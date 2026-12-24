@@ -1,6 +1,16 @@
 # Colorly Landing
 
-Public marketing and installation landing page for [Colorly](https://colorly.dev) — the miniature paint catalog, camera color matcher, inventory, and recipe PWA.
+Public marketing and installation landing page for [Colorly](https://colorly.dev) — the miniature paint catalog, camera color matcher, color wheel, inventory and shopping list, recipe, and project planning PWA.
+
+## Page sections
+
+Localized in English (`/en`) and Spanish (`/es`) via `src/lib/content.ts`:
+
+- **Hero** — overview and install/open CTAs
+- **Features (`#features`)** — Explore, Match, Color wheel, Existences, Recipes, Projects, Favorites
+- **Quick guide (`#guide`)** — collapsible `<details>`/`<summary>` reference matching the app's five bottom-bar buttons
+- **Install (`#install`)** — platform tabs for iPhone & iPad, Android, and Desktop
+- **Why a web app** & **FAQ (`#faq`)** — offline read scope, invite-only accounts, covered brands, and color matching
 
 ## Local development
 
