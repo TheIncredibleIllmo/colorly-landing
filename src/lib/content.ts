@@ -112,7 +112,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
     return {
       metaTitle: 'Colorly',
       metaDescription:
-        'Explora miles de pinturas de Citadel, Vallejo, AK y Green Stuff World, iguala colores con tu cámara, controla tus botes y guarda recetas de mezcla.',
+        'Explora miles de pinturas de Vallejo, Citadel, AK, AMMO, Green Stuff World y Monument, iguala colores con tu cámara, controla tus botes y guarda recetas de mezcla.',
       nav: {
         features: 'Funciones',
         howItWorks: 'Cómo funciona',
@@ -125,7 +125,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
         badge: 'Gratis · App web instalable',
         title: 'Encuentra, iguala y mezcla pinturas para miniaturas entre marcas.',
         subtitle:
-          'Busca miles de pinturas de Citadel, Vallejo, AK y Green Stuff World, iguala un color con tu cámara, lleva control de los botes que tienes y crea recetas de mezcla.',
+          'Busca miles de pinturas de Vallejo, Citadel, AK, AMMO, Green Stuff World y Monument, iguala un color con tu cámara, lleva control de los botes que tienes y crea recetas de mezcla.',
         openApp: 'Abrir app',
         installApp: 'Instalar app',
         footnote: 'No necesitas cuenta para explorar. Funciona sin conexión al instalarla.',
@@ -150,7 +150,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
             icon: 'camera',
             title: 'Iguala un color con tu cámara',
             description:
-              'Apunta a una pintura o escanea un bote, calibra una vez con papel blanco y obtén las pinturas más cercanas en todas las marcas.',
+              'Apunta a una pintura o escanea un bote, calibra una vez con papel blanco y obtén las pinturas más cercanas en todas las marcas. Luego llévalo a la rueda de color y encuentra las que combinan.',
             screenshot: '/images/phone-match.png',
             screenshotAlt: 'Pantalla Igualar color de Colorly en móvil',
             reverse: true,
@@ -169,7 +169,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
             icon: 'book-open',
             title: 'Guarda mezclas y conviértelas',
             description:
-              'Conserva proporciones y orden, y convierte una receta a otra marca con la equivalencia más cercana para cada ingrediente.',
+              'Conserva proporciones y orden, y convierte una receta a otra marca con la equivalencia más cercana para cada ingrediente. Planea un proyecto paso a paso, con fotos del modelo.',
             screenshot: '/images/phone-recipes.png',
             screenshotAlt: 'Pantalla Recetas de Colorly en móvil',
             reverse: true,
@@ -329,7 +329,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
           {
             question: '¿Necesito una cuenta?',
             answer:
-              'No. Puedes explorar el catálogo e igualar colores sin crear una cuenta. Inicia sesión para guardar favoritos, recetas y las pinturas que tienes.',
+              'No para explorar el catálogo. Para igualar colores, guardar favoritos, recetas y proyectos, o llevar la cuenta de las pinturas que tienes, inicia sesión: es gratis.',
           },
           {
             question: '¿Funciona sin conexión?',
@@ -339,7 +339,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
           {
             question: '¿Qué marcas están cubiertas?',
             answer:
-              'Colorly incluye gamas de pinturas para miniaturas empezando por Vallejo (más de 728 pinturas disponibles), con catálogos de Citadel, AK y Green Stuff World en expansión continua.',
+              'Seis por ahora, con más de 2,400 pinturas: Vallejo, Citadel, AK, AMMO by Mig Jimenez (ATOM e Ionic), Green Stuff World y Monument.',
           },
           {
             question: '¿Cómo la desinstalo?',
@@ -370,8 +370,9 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
         backHome: 'Volver a Colorly',
         privacyTitle: 'Política de privacidad',
         privacyBody: [
-          'Puedes explorar el catálogo de pinturas e igualar colores con tu cámara sin crear una cuenta. Las capturas de cámara se procesan únicamente para calcular el color y no se guardan como fotos.',
-          'Si eliges iniciar sesión, almacenamos únicamente tu perfil, tus pinturas favoritas, tus existencias y tus recetas para sincronizarlas entre tus dispositivos. Puedes eliminar tu cuenta en cualquier momento desde Configuración.',
+          'Puedes explorar el catálogo de pinturas sin crear una cuenta. Cuando igualas un color con la cámara, la imagen se usa solo para leer el color y no se guarda.',
+          'Si inicias sesión, guardamos tu perfil, tus pinturas favoritas, tus existencias, tu lista de compras, tus recetas y tus proyectos para que los tengas en todos tus dispositivos. Puedes eliminar tu cuenta en cualquier momento desde Configuración.',
+          'Las fotos que añades a un proyecto son privadas: solo tú puedes verlas. Quitamos los datos que el teléfono guarda en la foto, como el lugar. Se borran para siempre cuando eliminas la foto, el proyecto o tu cuenta.',
           'Este sitio cuenta visitas y clics sin usar cookies.',
         ],
         termsTitle: 'Términos de uso',
@@ -391,7 +392,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
   return {
     metaTitle: 'Colorly',
     metaDescription:
-      'Search thousands of Citadel, Vallejo, AK and Green Stuff World paints, match a color with your camera, keep track of the pots you own and build mixing recipes.',
+      'Search thousands of Vallejo, Citadel, AK, AMMO, Green Stuff World and Monument paints, match a color with your camera, keep track of the pots you own and build mixing recipes.',
     nav: {
       features: 'Features',
       howItWorks: 'How it works',
@@ -404,7 +405,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
       badge: 'Free · Installable web app',
       title: 'Find, match and mix miniature paints across brands.',
       subtitle:
-        'Search thousands of Citadel, Vallejo, AK and Green Stuff World paints, match a color with your camera, keep track of the pots you own and build mixing recipes.',
+        'Search thousands of Vallejo, Citadel, AK, AMMO, Green Stuff World and Monument paints, match a color with your camera, keep track of the pots you own and build mixing recipes.',
       openApp: 'Open app',
       installApp: 'Install app',
       footnote: 'No account needed to explore. Works offline once installed.',
@@ -429,7 +430,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
           icon: 'camera',
           title: 'Match a color with your camera',
           description:
-            'Point at a paint or scan a pot, calibrate once with white paper and get the closest paints across every brand.',
+            'Point at a paint or scan a pot, calibrate once with white paper and get the closest paints across every brand. Then take it to the color wheel and find the ones that go with it.',
           screenshot: '/images/phone-match.png',
           screenshotAlt: 'Colorly Match screen on mobile',
           reverse: true,
@@ -448,7 +449,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
           icon: 'book-open',
           title: 'Save mixes and convert them',
           description:
-            'Keep ratios and order, then convert a recipe to another brand with the closest match for each ingredient.',
+            'Keep ratios and order, then convert a recipe to another brand with the closest match for each ingredient. Plan a project step by step, with photos of the model.',
           screenshot: '/images/phone-recipes.png',
           screenshotAlt: 'Colorly Recipes screen on mobile',
           reverse: true,
@@ -608,7 +609,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
         {
           question: 'Do I need an account?',
           answer:
-            'No. You can explore the catalog and match colors without one. Sign in to save favorites, recipes and the paints you own.',
+            'Not to explore the catalog. To match colors, save favorites, recipes and projects, or keep track of the paints you own, sign in: it is free.',
         },
         {
           question: 'Does it work offline?',
@@ -618,7 +619,7 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
         {
           question: 'Which brands are covered?',
           answer:
-            'Colorly starts with the full Vallejo catalog (728+ paints live now) and expands continuously across Citadel, AK Interactive, and Green Stuff World.',
+            'Six so far, with more than 2,400 paints: Vallejo, Citadel, AK, AMMO by Mig Jimenez (ATOM and Ionic), Green Stuff World and Monument.',
         },
         {
           question: 'How do I uninstall it?',
@@ -648,8 +649,9 @@ export function getLandingCopy(locale: Locale, appDomain: string): LandingCopy {
       backHome: 'Back to Colorly',
       privacyTitle: 'Privacy Policy',
       privacyBody: [
-        'You can explore the paint catalog and match colors with your camera without creating an account. Camera frames are used only to compute color matches and are not stored as photos.',
-        'If you choose to sign in, we store only your profile, favorite paints, owned paint inventory, and recipes so they stay synced across your devices. You can delete your account anytime from Account settings.',
+        'You can explore the paint catalog without creating an account. When you match a color with the camera, the picture is used only to read the color and is not kept.',
+        'If you sign in, we keep your profile, favorite paints, the paints you own, your shopping list, recipes and projects, so you have them on all your devices. You can delete your account anytime from Account settings.',
+        'The photos you add to a project are private: only you can see them. We remove what your phone writes in the photo, such as the place. They are deleted for good when you delete the photo, the project or your account.',
         'This site counts visits and clicks without cookies.',
       ],
       termsTitle: 'Terms of Use',

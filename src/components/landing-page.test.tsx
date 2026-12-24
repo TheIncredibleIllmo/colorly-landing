@@ -41,7 +41,7 @@ describe('LandingPage', () => {
     render(<LandingPage locale="en" copy={copy} appUrl="https://dev.colorly.dev/en/explore" />);
 
     // First item starts open matching Figma
-    expect(screen.getByText(/No\. You can explore the catalog/i)).toBeInTheDocument();
+    expect(screen.getByText(/Not to explore the catalog/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Does it work offline\?/i }));
     expect(screen.getByText(/caches the app shell/i)).toBeInTheDocument();
