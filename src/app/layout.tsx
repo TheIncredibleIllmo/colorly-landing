@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Colorly',
   description:
-    'Search thousands of Citadel, Vallejo, AK and Green Stuff World paints, match a color with your camera, keep track of the pots you own and build mixing recipes.',
+    'Search thousands of Vallejo, Citadel, AK, AMMO, Green Stuff World and Monument paints, match a color with your camera, keep track of the pots you own and build mixing recipes.',
   appleWebApp: {
     title: 'Colorly',
   },
